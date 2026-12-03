@@ -1,4 +1,5 @@
 #!/bin/env bash
 
-export GH_TOKEN=$(cat GithubAccessToken-2026.txt)
+GH_TOKEN=$(cat GithubAccessToken-2026.txt)
+export GH_TOKEN
 
