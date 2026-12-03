@@ -1,0 +1,162 @@
+### Functions ###
+
+function DisplayLine() {
+	echo "__________________________________________________________________________________________"
+}
+
+function NewLine() {
+	echo " "
+}
+
+function DisplayBanner() {
+	DisplayLine
+	NewLine
+	echo "Kernel Mirror Expiry Tool - v0.2 - (c) TCS Research. All Rights Rserved."
+	NewLine
+	# echo "ExpiryFolder: $ExpiryFolder"
+	# DisplayLine
+	# NewLine
+	echo "ExpiryTime ( # of days ): $ExpiryTime"
+	NewLine
+	DisplayLine
+}
+
+function EnterKDir() {
+	NewLine
+        echo "Entering Kernels Directory..."
+        # cd _Kernels || return
+        cd "$ExpiryFolder" || return # New Testing May 2026.
+		pwd
+}
+
+function ExitKDir() {
+	NewLine
+        echo "Reverting to Main User Folder..."
+        cd - || return
+        ## pwd
+}
+
+
+function SanityCheck_ExpiryFolderExists() {
+	if [ ! -d "$ExpiryFolder" ]; then
+		echo "ERROR: $ExpiryFolder not found...exiting."
+		#exit 1
+		return # Using 'return instead of 'exit'
+	fi
+}
+
+function SanityCheck_ExpiryFolderExists2() {
+	if [ ! -d "$ExpiryFolder" ]; then
+		echo "WARNING: $ExpiryFolder not found - creating..."
+		mkdir -p "$ExpiryFolder"
+		echo $ExpiryFolder Created Successfully."
+	fi
+}
+
+#########################################################################################################################################
+# Find Expired Files #																													#
+#########################################################################################################################################
+
+function FindExpiredKFiles() {
+	# for i in "$(cat repos.list)";  do
+	while IFS= read -r repo; do
+                # for kernel in updates updates-testing rawhide do; {
+                echo " "
+                echo "#####     Generating List Of Expired Kernels From Repo: ${i}...    #####"
+                cd "$i" > /dev/null || return # Added double pipe return to fix SC2164
+                # find $i -mtime +$ExpiryTime -type f
+		  		## Replaced 05/20/26: find -mtime +$ExpiryTime -type f | grep .src.rpm > ExpiredKernels.list
+		  		find "$ExpiryFolder" -type f -mtime +"$ExpiryTime" -name "*.src.rpm" > ExpiredKernels.list
+		  		# echo "#####     List Generated From Repo: ${i}.     #####"
+                echo " "
+		  		# echo "Displaying List Of Expired Kernels:"
+                cat ExpiredKernels.list
+		  		cd - > /dev/null || return # Added double pipe return to fix SC2164
+                echo " "
+          done < repos.list
+ 
+}
+
+#########################################################################################################################################
+# Pre-Deletion Confirmation #																											#
+#########################################################################################################################################
+
+## Added Confirmation Y/N Function
+ConfirmYN() {
+    while true; do
+        read -rp "$1 [y/n]: " yn
+        case $yn in
+            [Yy]* ) return 0;; # Success
+            [Nn]* ) return 1;; # Failure/No
+            * ) echo "Please answer yes or no.";;
+        esac
+    done
+}
+
+
+#########################################################################################################################################
+# Expiry Deletion #																														#
+#########################################################################################################################################
+
+## TODO: Are DoExpiryDeletion() and DoExpiryDeletion2() the same?
+##			They appear to be the same.
+
+function DoExpiryDeletion() {
+	# Use repos.list ?
+
+	### Original Working Code Concept
+	# find ./my_dir -mtime +10 -type f -delete
+
+        # for i in "$(cat repos.list)";  do
+		while IFS= read -r repo; do
+                # for kernel in updates updates-testing rawhide do; {
+                echo " "
+                echo "#####     Preparing To Purge Expired Kernels From Repo: ${i}...    #####"
+                cd "$i" > /dev/null || return # Added double pipe return to fix SC2164
+		# find $i -mtime +$ExpiryTime -type f -delete
+		### find -mtime +$ExpiryTime -type f | grep .src.rpm > ExpiredKernels.list
+		echo "Displaying List Of Expired Kernels Before Deletion:"
+		cat ExpiredKernels.list
+		echo "Do you wish to delete expired kernels now?"
+		# TODO: Insert wait command with input request here.
+		rm -v "$(cat ExpiredKernels.list)"
+		echo "#####     Sucessfully Purged Expired Kernels From Repo: ${i}.     #####"
+                cd - > /dev/null || return # Added double pipe return to fix SC2164
+                echo " "
+        done < repos.list
+}
+
+function DoExpiryDeletion2() {
+        # Use repos.list ?
+
+        ### Original Working Code Concept
+        # find ./my_dir -mtime +10 -type f -delete
+
+        # for i in "$(cat repos.list)";  do
+		while IFS= read -r repo; do
+                # for kernel in updates updates-testing rawhide do; {
+                echo " "
+                echo "#####     Purging Expired Kernels From Repo: ${i}...    #####"
+                cd "$i" > /dev/null || return # Added double pipe return to fix SC2164
+                # find $i -mtime +$ExpiryTime -type f -delete
+                # find -mtime +$ExpiryTime -type f | grep .src.rpm > ExpiredKernels.list
+                echo "Displaying List Of Expired Kernels Before Deletion:"
+                cat ExpiredKernels.list
+                echo "Do you wish to delete expired kernels now?"
+                # TODO: Insert wait command with input request here.
+                rm -v "$(cat ExpiredKernels.list)"
+                echo "#####     Sucessfully Purged Expired Kernels From Repo: ${i}.     #####"
+		rm -f ExpiredKernels.list
+                cd - > /dev/null || return # Added double pipe return to fix SC2164
+                echo " "
+        done < repos.list
+}
+
+
+	function DoExpiryDeletetion4() {
+				rm -iv "$(cat ExpiredKernels.list)" # Added -iv vs -v for added sanity checking during testing.
+                echo "#####     Sucessfully Purged Expired Kernels From Repo: ${i}.     #####"
+				rm -f ExpiredKernels.list
+                cd - > /dev/null || return # Added double pipe return to fix SC2164
+                echo " "
+        }
