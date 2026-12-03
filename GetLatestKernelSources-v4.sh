@@ -8,7 +8,7 @@ echo " "
 
 
 #####----- BEGIN Colors -----#####
-KFetch_ColorsFile="./config/Colors.conf"
+KFetch_ColorsFile="./config/Colors2.conf"
 
 function SourceColorsFile() {
 	if [ ! -f "$KFetch_ColorsFile" ]; then
