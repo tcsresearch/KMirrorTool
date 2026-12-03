@@ -33,7 +33,7 @@ function FetchKernels() {
 		# May be redundant entry for repo: updates
 		dnf download --source kernel --enablerepo=$i
 		# echo "#####     Sucessfully Fetched Latest Kernel From Repo: ${i}.     #####"
-		echo "${brightyellow} ##### ----- Successfully Fetched Latest Kernel From Repo: ${blue} ${i}. ${brightyellow} ----- ##### {$reset} "
+		echo "${brightyellow} ##### ----- Successfully Fetched Latest Kernel From Repo: ${blue} ${i}. ${brightyellow} ----- ##### ${reset} "
 		cd - > /dev/null
 		echo " "
 	done
