@@ -49,7 +49,6 @@ function FetchKernels() {
 }
 
 function ExitKDir() {
-
 	echo "Reverting to Main User Folder..."
 	cd - || return 1
 	## pwd
