@@ -69,25 +69,38 @@ function SanityCheck_ExpiryFolderExists2() {
 # Find Expired Files #																													#
 #########################################################################################################################################
 
-function FindExpiredKFiles() {
-	# for i in "$(cat repos.list)";  do
-	while IFS= read -r repo; do
-                # for kernel in updates updates-testing rawhide do; {
-                echo " "
-                echo "#####     Generating List Of Expired Kernels From Repo: ${i}...    #####"
-                cd "$i" > /dev/null || return # Added double pipe return to fix SC2164
-                # find $i -mtime +$ExpiryTime -type f
-		  		## Replaced 05/20/26: find -mtime +$ExpiryTime -type f | grep .src.rpm > ExpiredKernels.list
-		  		find "$ExpiryFolder" -type f -mtime +"$ExpiryTime" -name "*.src.rpm" > ExpiredKernels.list
-		  		# echo "#####     List Generated From Repo: ${i}.     #####"
-                echo " "
-		  		# echo "Displaying List Of Expired Kernels:"
-                cat ExpiredKernels.list
-		  		cd - > /dev/null || return # Added double pipe return to fix SC2164
-                echo " "
-          done < repos.list
- 
+FindExpiredKFiles() {
+    # Validate required variables and files first
+    if [[ ! -f "repos.list" ]]; then
+        echo "Error: repos.list not found." >&2
+        return 1
+    fi
+
+    if [[ -z "$ExpiryTime" ]]; then
+        echo "Error: ExpiryTime is not set." >&2
+        return 1
+    fi
+
+    local repo
+    while IFS= read -r repo || [[ -n "$repo" ]]; do
+        # Skip empty lines and comments
+        [[ -z "$repo" || "$repo" == \#* ]] && continue
+
+        if [[ ! -d "$repo" ]]; then
+            echo "Warning: Repo directory '$repo' does not exist. Skipping." >&2
+            continue
+        fi
+
+        printf "\n#####     Generating List Of Expired Kernels From Repo: %s...    #####\n\n" "$repo"
+
+        # Search directly inside $repo (or "$repo/$ExpiryFolder" if applicable)
+        find "$repo" -type f -mtime +"$ExpiryTime" -name "*.src.rpm" > "$repo/ExpiredKernels.list"
+
+        cat "$repo/ExpiredKernels.list"
+        echo ""
+    done < "repos.list"
 }
+
 
 #########################################################################################################################################
 # Pre-Deletion Confirmation #																											#
