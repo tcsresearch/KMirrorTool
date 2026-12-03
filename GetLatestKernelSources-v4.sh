@@ -1,3 +1,8 @@
+#!/bin/env bash
+
+# shellcheck source=/dev/null
+
+
 echo "Kernel Fetcher v 0.4 - (c) 2026 TCS Research.  All Rights Reserved."
 echo " "
 
@@ -18,7 +23,7 @@ function SourceColorsFile() {
 
 function EnterKDir() {
 	echo "Entering Kernels Directory..."
-	cd _Kernels
+	cd _Kernels || return 1
 	pwd
 }
 
@@ -42,7 +47,7 @@ function FetchKernels() {
 function ExitKDir() {
 
 	echo "Reverting to Main User Folder..."
-	cd -
+	cd - || return 1
 	## pwd
 }
 
