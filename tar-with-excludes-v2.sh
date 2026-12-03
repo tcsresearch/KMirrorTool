@@ -6,7 +6,7 @@ SOURCE_DIR="$(pwd)"
 #        List excludes ?
 
 EXCLUDE_DIR_1="./Kernel-Hardened"
-EXCLIDE_DIR_2="./kernel-fastheaders-2026"
+EXCLUDE_DIR_2="./kernel-fastheaders-2026"
 EXCLUDE_DIR_3="./_Kernels"
 EXCLUDE_DIR_4="./rpmbuild"
 
@@ -19,7 +19,7 @@ BACKUP_FILE="KMirrorTool-OLD.tgz"
 
 # Attempt to fix SC2016.
 tar --exclude="$EXCLUDE_DIR_1" \
-    --exclude="$EXCLUDES_DIR_2" \
+    --exclude="$EXCLUDE_DIR_2" \
     --exclude="$EXCLUDE_DIR_3" \
     --exclude="$EXCLUDE_DIR_4" \
     -zcvf "$BACKUP_FILE" "$SOURCE_DIR"
