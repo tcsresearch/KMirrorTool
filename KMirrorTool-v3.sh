@@ -10,22 +10,22 @@ FuncDir="$(pwd)/functions"
 
 # Config #
 
-if [ ! -f $ConfDir ]; then
+if [ ! -f "$ConfDir" ]; then
 	echo "ERROR: config folder not found."
 fi
 
-if [ ! -f $FuncDir ]; then
+if [ ! -f "$FuncDir" ]; then
 	echo "ERROR: functions folder not found."
 fi
 
 ### Source our configs ###
 function SourceConfigs() {
-	cd $ConfDir
+	cd "$ConfDir" || return # Fixes SC2164.
 	pwd
 	for conf in *.conf; do
 	    source *.conf
 	done
-	cd -
+	cd - || return # Fixes SC2164.
 
 	echo " Configs Loaded"
 }
@@ -33,12 +33,12 @@ function SourceConfigs() {
 ### Next, we source our functions ###
 
 function SourceFunctions() {
-	cd $FuncDir
+	cd "$FuncDir" || return # Fixes SC2164.
 	pwd
 	for func in *.bfunc; do
 	    source *.bfunc
 	done
-	cd -
+	cd - || return # Fixes SC2164.
 
 	echo "Functions Loaded."
 }
