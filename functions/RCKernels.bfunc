@@ -1,0 +1,49 @@
+### BEGIN Functions ###
+
+function SanityCheck_DoesListExist() {
+        if [ ! -f RCKList ]; then
+                echo "ERROR: RCKList File not found...exiting."
+                exit 1
+        fi
+}
+
+function DeleteList() {
+	if [ -f RCKList ]; then
+		rm -f RCKList
+	fi
+}
+
+function CreateTestFiles() {
+	touch kernel-7.7.555-64.rc2.fc89.src.rpm
+	touch kernel-7.7.557-64.rc3.fc89.src.rpm
+	touch kernel-7.7.559-64.rc4.fc89.src.rpm
+}
+
+
+function DisplayBanner() {
+	echo "Kernel Maintenence Tool.  (c) 2024 TCS Research.  All Rights Reserved."
+	echo " "
+	echo "RCKFolder: $RCKFolder"
+	echo " "
+}
+
+
+function DoGrepKernels4() {
+	for i in {0..9}; do $bls | grep "rc$i"; done > RCKList
+}
+
+
+function RevertFolder() {
+	echo "Reverting to main program folder..."
+	cd - || return
+	echo " "
+}
+
+function DeleteRCKernels() {
+	echo "Current Folder: $CurrentFolder"
+	echo "Deleteing RC Kernels..."
+	rm -fv "$(cat RCKList)"
+	echo "Finished removal of RC Kernels."
+}
+
+### END Functions ###
