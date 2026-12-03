@@ -57,13 +57,26 @@ function SanityCheck_ExpiryFolderExists() {
 	fi
 }
 
-function SanityCheck_ExpiryFolderExists2() {
-	if [ ! -d "$ExpiryFolder" ]; then
-		echo "WARNING: $ExpiryFolder not found - creating..."
-		mkdir -p "$ExpiryFolder"
-		echo $ExpiryFolder Created Successfully."
-	fi
+SanityCheck_ExpiryFolderExists2() {
+    # Optional: allow passing the folder as an argument, defaulting to $ExpiryFolder
+    local target_folder="${1:-$ExpiryFolder}"
+
+    if [ -z "$target_folder" ]; then
+        echo "ERROR: ExpiryFolder path is empty or unset." >&2
+        return 1
+    fi
+
+    if [ ! -d "$target_folder" ]; then
+        echo "WARNING: $target_folder not found - creating..."
+        if ! mkdir -p "$target_folder"; then
+            echo "ERROR: Failed to create $target_folder." >&2
+            return 1
+        fi
+    fi
+
+    return 0
 }
+
 
 #########################################################################################################################################
 # Find Expired Files #																													#
