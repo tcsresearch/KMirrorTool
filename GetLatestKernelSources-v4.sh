@@ -27,19 +27,23 @@ function EnterKDir() {
 	pwd
 }
 
+
+
 function FetchKernels() {
-	for i in $(cat repos.list);  do
+	# for i in $(cat repos.list);  do
+	while IFS= read -r line # Fixes SC2013.
+	do
 		# for kernel in updates updates-testing rawhide do; {
 		echo " "
 		# echo "#####     Fetching Latest Kernel From Repo: ${i}...    #####"
-		echo "${brightyellow} ##### ----- Fetching Latest Kernel From Repo: ${blue} ${i} ${brightyellow} ----- ##### ${reset} "
-		cd $i > /dev/null
+		echo "${brightyellow} #####-----Fetching Latest Kernel From Repo: ${blue} ${i} ${brightyellow} ----- ##### ${reset} "
+		cd "$i" > /dev/null || return 1
 		# sh Update.sh
 		# May be redundant entry for repo: updates
-		dnf download --source kernel --enablerepo=$i
+		dnf download --source kernel --enablerepo="$i"
 		# echo "#####     Sucessfully Fetched Latest Kernel From Repo: ${i}.     #####"
-		echo "${brightyellow} ##### ----- Successfully Fetched Latest Kernel From Repo: ${blue} ${i}. ${brightyellow} ----- ##### ${reset} "
-		cd - > /dev/null
+		echo "${brightyellow} #####-----Successfully Fetched Latest Kernel From Repo:${blue} ${i}. ${brightyellow} ----- ##### {$reset} "
+		cd - > /dev/null || return 1
 		echo " "
 	done
 }
