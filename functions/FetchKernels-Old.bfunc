@@ -7,7 +7,7 @@ function FetchKernels-Old() {
 		cd "$i" > /dev/null || return
 		# sh Update.sh
 		# May be redundant entry for repo: updates
-		dnf download --source kernel --enablerepo=$i
+		dnf download --source kernel --enablerepo="$i"
 		# echo "#####     Sucessfully Fetched Latest Kernel From Repo: ${i}.     #####"
 		echo "${brightyellow} ##### ----- Successfully Fetched Latest Kernel From Repo: ${blue} ${i}. ${brightyellow} ----- ##### ${reset} "
 		cd - > /dev/null || return
