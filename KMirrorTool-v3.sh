@@ -1,3 +1,6 @@
+#!/bin/env bash
+# shellcheck source=/dev/null
+
 # KMirrorTool-v3.sh
 #
 
