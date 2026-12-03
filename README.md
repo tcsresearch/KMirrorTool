@@ -1,4 +1,4 @@
-<img src="https://github.com/tcsresearch/KMirrorTool/blob/main/KMirrorTool_Logo.png">
+<img src="https://github.com/tcsresearch/KMirrorTool/blob/main/KMirrorTool_Logo.jpg">
 
 
 <h4> KMirrorTool - A Utility For Creating & Maintaining Kernel Repo Mirrors On Fedora </h4>
