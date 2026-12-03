@@ -3,9 +3,9 @@
 # Function to configure Git to use a Personal Access Token (PAT)
 setup_pat() {
     echo "Configuring Git to use a Personal Access Token (PAT)..."
-    read -p 'Enter your GitHub username: ' github_username
+    read -pr 'Enter your GitHub username: ' github_username
     echo "Please generate a PAT from https://github.com/settings/tokens and copy it."
-    read -sp 'Enter your GitHub Personal Access Token: ' github_pat
+    read -spr 'Enter your GitHub Personal Access Token: ' github_pat
     echo
 
     # Store the PAT using Git credential helper
@@ -17,7 +17,7 @@ setup_pat() {
 # Function to configure SSH keys for GitHub
 setup_ssh() {
     echo "Setting up SSH keys for GitHub..."
-    read -p 'Enter your GitHub username: ' github_username
+    read -pr 'Enter your GitHub username: ' github_username
 
     # Generate SSH key if it doesn't exist
     if [ ! -f ~/.ssh/id_ed25519 ]; then
@@ -44,7 +44,7 @@ prompt_user() {
     echo "Choose the authentication method you want to set up:"
     echo "1. Personal Access Token (PAT)"
     echo "2. SSH Key"
-    read -p 'Enter your choice (1 or 2): ' choice
+    read -pr 'Enter your choice (1 or 2): ' choice
 
     case $choice in
         1)
