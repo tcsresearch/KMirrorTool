@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
-# Last Updated: Wed May 20 2026
+# Last Updated: Thu Dec 3, 2026.
 
 # find is the common tool for this kind of task :
+
+## TODO: Update to use SplitConfig in next version.
 
 ### Define Variables ###
 ExpiryFolder="$(pwd)/_Kernels" # TESTING!
@@ -21,7 +23,7 @@ function NewLine() {
 function DisplayBanner() {
 	DisplayLine
 	NewLine
-	echo "Kernel Mirror Expiry Tool - v0.1 - (c) TCS Research. All Rights Rserved."
+	echo "Kernel Mirror Expiry Tool - v0.2 - (c) TCS Research. All Rights Rserved."
 	NewLine
 	# echo "ExpiryFolder: $ExpiryFolder"
 	# DisplayLine
@@ -47,11 +49,19 @@ function ExitKDir() {
 }
 
 
-function SanityCheck_FolderExists() {
+function SanityCheck_ExpiryFolderExists() {
 	if [ ! -d "$ExpiryFolder" ]; then
 		echo "ERROR: $ExpiryFolder not found...exiting."
 		#exit 1
 		return # Using 'return instead of 'exit'
+	fi
+}
+
+function SanityCheck_ExpiryFolderExists2() {
+	if [ ! -d "$ExpiryFolder" ]; then
+		echo "WARNING: $ExpiryFolder not found - creating..."
+		mkdir -p "$ExpiryFolder"
+		echo $ExpiryFolder Created Successfully."
 	fi
 }
 
@@ -111,6 +121,8 @@ fi
 #########################################################################################################################################
 
 ## TODO: Are DoExpiryDeletion() and DoExpiryDeletion2() the same?
+##			They appear to be the same.
+
 function DoExpiryDeletion() {
 	# Use repos.list ?
 
@@ -187,7 +199,7 @@ function DoExpiryDeletion2() {
 #### Main Program ###
 
 DisplayBanner
-## SanityCheck_FolderExists
+## SanityCheck_ExpiryFolderExists2
 EnterKDir
 FindExpiredKFiles
 ### TAKE CAUTION Running Below Function!!!
